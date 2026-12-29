@@ -1,20 +1,20 @@
 <!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>منصة يومي</title>
 <style>
-*{box-sizing:border-box}body{margin:0;background:#0a0a0a;color:#fff;font-family:system-ui,Tahoma,sans-serif}main{max-width:960px;margin:auto;padding:20px 16px 60px}
-h1{font-size:44px;margin:8px 0}.volt{color:#c8ff00}.card{background:#161616;border:1px solid #2a2a2a;border-radius:22px;padding:18px;margin:18px 0}
-h2{margin:0 0 4px;font-size:26px}.time{color:#c8ff00;font-weight:800;margin-bottom:12px}
-label{display:flex;gap:10px;padding:11px 0;border-bottom:1px solid #262626;cursor:pointer;align-items:flex-start}
-input{width:22px;height:22px;accent-color:#c8ff00;flex:none;margin-top:2px}
+*{box-sizing:border-box}body{margin:0;background:#f7f8f3;color:#14210a;font-family:system-ui,Tahoma,sans-serif}main{max-width:960px;margin:auto;padding:20px 16px 60px}
+h1{font-size:44px;margin:8px 0}.volt{color:#65a300}.card{background:#ffffff;border:1px solid #dfe6d2;box-shadow:0 8px 24px rgba(90,120,40,.10);border-radius:22px;padding:18px;margin:18px 0}
+h2{margin:0 0 4px;font-size:26px}.time{color:#65a300;font-weight:800;margin-bottom:12px}
+label{display:flex;gap:10px;padding:11px 0;border-bottom:1px solid #e6ebdc;cursor:pointer;align-items:flex-start}
+input{width:22px;height:22px;accent-color:#84cc16;flex:none;margin-top:2px}
 iframe{width:100%;aspect-ratio:16/9;border:0;border-radius:16px;background:#000}
-button{background:#c8ff00;color:#000;border:0;border-radius:12px;padding:12px 18px;font-weight:800;cursor:pointer;font-size:16px}
-.bar{height:16px;background:#262626;border-radius:99px;overflow:hidden}.bar i{display:block;height:100%;background:#c8ff00;width:0;transition:.3s}
-small{color:#aaa}.lesson{display:flex;gap:10px;align-items:center;width:100%;text-align:right;background:#1f1f1f;color:#fff;border:1px solid #333;border-radius:14px;padding:10px;margin:8px 0;cursor:pointer;font-size:15px}
+button{background:#a3e635;color:#14210a;border:0;border-radius:12px;padding:12px 18px;font-weight:800;cursor:pointer;font-size:16px}
+.bar{height:16px;background:#e2e8d5;border-radius:99px;overflow:hidden}.bar i{display:block;height:100%;background:#84cc16;width:0;transition:.3s}
+small{color:#5b6b4c}.lesson{display:flex;gap:10px;align-items:center;width:100%;text-align:right;background:#fbfdf7;color:#14210a;border:1px solid #dfe6d2;border-radius:14px;padding:10px;margin:8px 0;cursor:pointer;font-size:15px}
 .lesson img{width:96px;aspect-ratio:16/9;object-fit:cover;border-radius:10px;flex:none}
-.lesson.on{border-color:#c8ff00}.play{color:#c8ff00;font-size:22px}
-.gymimg{text-align:center;background:linear-gradient(160deg,#1c2a00,#111);border-radius:18px;padding:10px}
+.lesson.on{border-color:#84cc16;background:#f0f9d8}.play{color:#65a300;font-size:22px}
+.gymimg{text-align:center;background:linear-gradient(160deg,#ecfccb,#ffffff);border-radius:18px;padding:10px}
 .gymimg svg{max-width:320px;width:100%}
-table{width:100%;border-collapse:collapse;margin:14px 0}td,th{padding:10px;border-bottom:1px solid #262626;text-align:right}th{color:#c8ff00}
-.done span{text-decoration:line-through;color:#888}
+table{width:100%;border-collapse:collapse;margin:14px 0}td,th{padding:10px;border-bottom:1px solid #e6ebdc;text-align:right}th{color:#4d7c0f}
+.done span{text-decoration:line-through;color:#8a9a7a}
 </style></head><body><main>
 <h1>يومك <span class="volt">النهاردة</span></h1><p id="date"></p>
 <div class="bar"><i id="fill"></i></div><p><b id="pct">0%</b> · سلسلة أيام: <b id="streak">0</b> · نوم 7-9 ساعات</p>
@@ -36,7 +36,7 @@ const elz=slice(elzAll,5).map(([c,[id,t]])=>({id,t:c+' — '+t}));
 const eng=slice(DATA.eng,1).map(([id,t])=>({id,t}));
 const cpp=slice(DATA.cpp,2).map(([id,t])=>({id,t:'C++ الزيرو — '+t}));
 const ps=slice(DATA.ps,1).map(([id,t])=>({id,t}));
-const fig=(emoji,label)=>`<div class="gymimg"><svg viewBox="0 0 320 190"><rect width="320" height="190" fill="none"/><circle cx="160" cy="42" r="22" fill="#c8ff00"/><path d="M160 64 L160 118 M160 82 L105 60 M160 82 L215 60 M160 118 L118 168 M160 118 L202 168" stroke="#fff" stroke-width="14" stroke-linecap="round" fill="none"/><text x="160" y="30" font-size="34" text-anchor="middle">${emoji}</text></svg><div><b>${label}</b></div></div>`;
+const fig=(emoji,label)=>`<div class="gymimg"><svg viewBox="0 0 320 190"><rect width="320" height="190" fill="none"/><circle cx="160" cy="42" r="22" fill="#84cc16"/><path d="M160 64 L160 118 M160 82 L105 60 M160 82 L215 60 M160 118 L118 168 M160 118 L202 168" stroke="#14210a" stroke-width="14" stroke-linecap="round" fill="none"/><text x="160" y="30" font-size="34" text-anchor="middle">${emoji}</text></svg><div><b>${label}</b></div></div>`;
 const workouts=[
 {t:'صدر وتراي',img:fig('🏋️','ضغط صدر — واحد بيتمرن'),ex:[['ضغط صدر بالدمبل','انزل ببطء لحد صدرك واطلع','3 × 10','تقويس الضهر'],['ضغط أرضي','جسمك خط واحد وانزل بصدرك','3 × 12','نزول الوسط'],['تراي بالحبل','كوعك ثابت وحرك الساعد بس','3 × 12','تحريك الكتف']]},
 {t:'ضهر وباي',img:fig('💪','سحب ضهر — واحد بيتمرن'),ex:[['سحب علوي','شد بضهرك مش دراعك','3 × 10','التأرجح'],['تجديف','ضهرك مستقيم واسحب لوسطك','3 × 10','تقويس الضهر'],['باي بالدمبل','كوعك ثابت جنب جسمك','3 × 12','مرجحة الجسم']]},
