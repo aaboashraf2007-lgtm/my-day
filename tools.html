@@ -1,0 +1,706 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="dark" />
+<link rel="icon" href="data:," />
+<title>صفحة الأدوات</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&family=IBM+Plex+Sans+Arabic:wght@400;600;700&family=Aref+Ruqaa:wght@400;700&family=Amiri:wght@400;700&family=Tajawal:wght@400;500;700;800&family=Almarai:wght@400;700;800&display=swap" rel="stylesheet">
+<style>
+  * { box-sizing: border-box; }
+  :root{
+    --bg:#0b0f17; --bg2:#101623; --card:#151d2e; --card2:#1a2438;
+    --line:#24314d; --text:#eef2fb; --muted:#93a3c0; --accent:#3b82f6;
+    --accent2:#22c55e; --gold:#e8b64c; --radius:18px;
+  }
+  html{scroll-behavior:smooth}
+  body{
+    margin:0; background:
+      radial-gradient(900px 420px at 85% -10%, rgba(59,130,246,.20), transparent 60%),
+      radial-gradient(700px 380px at 8% 0%, rgba(34,197,94,.10), transparent 55%),
+      var(--bg);
+    color:var(--text); font-family:"Cairo","Tajawal",system-ui,sans-serif;
+    padding-bottom:max(env(safe-area-inset-bottom,0px), var(--bottom-padding,0px));
+    min-height:100vh;
+  }
+  button,input,select{font:inherit; min-height:2.75rem}
+  a{color:inherit}
+  .wrap{max-width:1180px;margin:0 auto;padding:20px 18px 34px}
+
+  /* ---------- top ---------- */
+  .top{display:flex;flex-wrap:wrap;gap:16px;align-items:flex-end;justify-content:space-between;margin:6px 0 18px}
+  .greet{font-size:clamp(26px,4.5vw,40px);font-weight:900;line-height:1.2;margin:0}
+  .greet span{color:var(--accent)}
+  .date{color:var(--muted);margin:4px 0 0;font-size:15px}
+  .clock{text-align:left;direction:ltr}
+  .clock .time{font-size:clamp(30px,5vw,44px);font-weight:800;line-height:1;font-variant-numeric:tabular-nums}
+  .clock .ampm{color:var(--gold);font-size:16px;font-weight:700}
+
+  .search{display:flex;gap:10px;margin:0 0 18px}
+  .search input{
+    flex:1;min-width:0;background:var(--card);border:1px solid var(--line);border-radius:999px;
+    color:var(--text);padding:12px 20px;font-size:16px;outline:none;
+  }
+  .search input:focus{border-color:var(--accent);box-shadow:0 0 0 3px rgba(59,130,246,.25)}
+  .search button{
+    background:var(--accent);color:#fff;border:0;border-radius:999px;padding:12px 26px;
+    font-weight:800;cursor:pointer;
+  }
+  .search button:hover{background:#2f6fe0}
+  .hint{color:var(--muted);font-size:13px;margin:-8px 6px 16px}
+
+  /* ---------- agent group ---------- */
+  .agent-group{
+    display:flex;align-items:center;gap:14px;text-decoration:none;
+    background:linear-gradient(135deg,#1b2a4a,#12233f 55%,#0f2a1e);
+    border:1px solid #2f4d7d;border-radius:var(--radius);
+    padding:16px 18px;margin:0 0 18px;transition:border-color .15s,transform .15s;
+  }
+  .agent-group:hover{border-color:var(--accent);transform:translateY(-2px)}
+  .agent-group .ag-icon{
+    width:52px;height:52px;flex:0 0 52px;border-radius:15px;display:grid;place-items:center;
+    background:var(--accent);color:#fff;font-size:24px;font-weight:900;
+  }
+  .agent-group .ag-text{flex:1;min-width:0}
+  .agent-group .ag-title{display:block;font-size:19px;font-weight:900;line-height:1.3}
+  .agent-group .ag-sub{display:block;color:#b9cbe8;font-size:13.5px;margin-top:2px}
+  .agent-group .ag-arrow{color:var(--gold);font-size:22px;font-weight:900}
+  @media (prefers-reduced-motion:reduce){.agent-group{transition:none}}
+
+  /* ---------- tabs ---------- */
+  .tabs{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:22px}
+  .tab{
+    background:var(--card);border:1px solid var(--line);color:var(--muted);
+    border-radius:999px;padding:9px 20px;font-weight:700;cursor:pointer;
+  }
+  .tab:hover{color:var(--text);border-color:var(--accent)}
+  .tab.active{background:var(--accent);border-color:var(--accent);color:#fff}
+  .view{display:none}
+  .view.active{display:block}
+
+  /* ---------- bookmark grids ---------- */
+  .cat{margin-bottom:28px}
+  .cat-head{display:flex;align-items:center;gap:10px;margin-bottom:12px}
+  .cat-head h2{font-size:20px;font-weight:800;margin:0}
+  .cat-head .count{color:var(--muted);font-size:13px;background:var(--card);border:1px solid var(--line);border-radius:999px;padding:1px 10px}
+  .cat-head::after{content:"";flex:1;height:1px;background:var(--line)}
+  .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(128px,1fr));gap:12px}
+  .tile{
+    background:linear-gradient(180deg,var(--card2),var(--card));border:1px solid var(--line);
+    border-radius:var(--radius);padding:18px 10px 14px;text-align:center;text-decoration:none;
+    display:flex;flex-direction:column;align-items:center;gap:8px;transition:transform .15s,border-color .15s;
+  }
+  .tile:hover{transform:translateY(-3px);border-color:var(--accent)}
+  .tile .icon{
+    width:52px;height:52px;border-radius:15px;display:grid;place-items:center;
+    font-size:24px;font-weight:900;color:#fff;direction:ltr;
+  }
+  .tile .name{font-weight:700;font-size:15px;line-height:1.3}
+  .tile .domain{color:var(--muted);font-size:11.5px;direction:ltr;max-width:100%;overflow-wrap:anywhere}
+  .empty{display:none;text-align:center;color:var(--muted);padding:36px 10px;font-size:16px}
+  .tile{cursor:pointer}
+  .fav-form{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:14px}
+  .fav-form input{
+    background:var(--card);border:1px solid var(--line);border-radius:12px;color:var(--text);
+    padding:11px 14px;font-size:15px;outline:none;min-width:0;
+  }
+  .fav-form input:focus{border-color:var(--accent)}
+  .fav-form .fav-name{flex:1 1 160px}
+  .fav-form .fav-url{flex:2 1 240px;direction:ltr;text-align:left}
+  .fav-form button{
+    background:var(--accent2);color:#06280f;border:0;border-radius:12px;padding:11px 22px;
+    font-weight:800;cursor:pointer;
+  }
+  .fav-form button:hover{filter:brightness(1.08)}
+  .fav-note{color:var(--muted);font-size:13px;margin:-4px 2px 14px}
+  .fav-tile{position:relative;padding:0}
+  .fav-link{
+    text-decoration:none;display:flex;flex-direction:column;align-items:center;gap:8px;
+    padding:18px 10px 14px;width:100%;
+  }
+  .fav-remove{
+    position:absolute;top:6px;inset-inline-end:6px;width:28px;height:28px;min-height:28px;
+    border-radius:50%;border:1px solid var(--line);background:var(--bg2);color:var(--muted);
+    cursor:pointer;line-height:1;font-size:15px;padding:0;
+  }
+  .fav-remove:hover{color:#fff;border-color:#e74c3c;background:#e74c3c}
+  .fav-empty{color:var(--muted);text-align:center;padding:8px 10px 18px;font-size:15px}
+
+  /* ---------- font tester ---------- */
+  .panel{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:20px}
+  .panel h2{margin:0 0 4px;font-size:22px;font-weight:800}
+  .panel .sub{color:var(--muted);margin:0 0 16px;font-size:14px}
+  .controls{display:flex;flex-wrap:wrap;gap:14px;align-items:end;margin-bottom:18px}
+  .field{display:flex;flex-direction:column;gap:6px}
+  .field.grow{flex:1;min-width:220px}
+  .field label{font-size:13px;color:var(--muted);font-weight:700}
+  .field input[type="text"]{
+    background:var(--bg2);border:1px solid var(--line);border-radius:12px;color:var(--text);
+    padding:11px 14px;font-size:17px;outline:none;width:100%;
+  }
+  .field input[type="text"]:focus{border-color:var(--accent)}
+  .field input[type="range"]{accent-color:var(--accent);width:170px}
+  .field input[type="color"]{width:56px;height:44px;border:1px solid var(--line);border-radius:12px;background:var(--bg2);padding:4px;cursor:pointer}
+  .btn{background:var(--accent);color:#fff;border:0;border-radius:12px;padding:11px 22px;font-weight:800;cursor:pointer}
+  .btn:hover{background:#2f6fe0}
+  .btn.ghost{background:var(--bg2);border:1px solid var(--line);color:var(--text)}
+  .font-row{border-top:1px solid var(--line);padding:16px 2px 6px}
+  .font-row:first-of-type{border-top:0}
+  .font-meta{display:flex;justify-content:space-between;gap:10px;color:var(--muted);font-size:13px;font-weight:700}
+  .font-sample{line-height:1.7;word-break:break-word;padding:4px 0 8px}
+
+  /* ---------- 3d poses ---------- */
+  .poses-layout{display:grid;grid-template-columns:1fr 320px;gap:18px;align-items:start}
+  .stage{
+    background:
+      radial-gradient(420px 260px at 50% 30%, rgba(59,130,246,.22), transparent 65%),
+      linear-gradient(180deg,#141c2e,#0e1422);
+    border:1px solid var(--line);border-radius:var(--radius);
+    display:flex;flex-direction:column;align-items:center;padding:22px 14px 16px;
+  }
+  .stage svg{width:min(300px,72vw);height:auto}
+  .stage .pose-name{font-size:20px;font-weight:800;margin-top:8px}
+  .stage-actions{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-top:14px;align-items:center}
+  .pose-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+  .pose-card{
+    background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
+    padding:12px 8px 10px;cursor:pointer;text-align:center;color:var(--text);
+  }
+  .pose-card svg{width:74px;height:auto}
+  .pose-card .pn{display:block;font-weight:700;font-size:14px;margin-top:4px}
+  .pose-card:hover{border-color:var(--accent)}
+  .pose-card.active{border-color:var(--accent);box-shadow:0 0 0 2px rgba(59,130,246,.35)}
+
+  /* ---------- ramadan countdown ---------- */
+  .ramadan{
+    margin-top:34px;background:linear-gradient(135deg,#12233f,#0f2a1e);
+    border:1px solid #27507e;border-radius:22px;padding:24px 20px;text-align:center;
+  }
+  .ramadan h2{margin:0;font-size:clamp(20px,3.5vw,27px);font-weight:900}
+  .ramadan h2 .moon{color:var(--gold)}
+  .ramadan p{color:#b9cbe8;margin:6px 0 18px;font-size:14px}
+  .cd{display:flex;flex-wrap:wrap;gap:12px;justify-content:center;direction:ltr}
+  .cd .box{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.14);border-radius:16px;min-width:86px;padding:14px 10px}
+  .cd .num{font-size:36px;font-weight:900;line-height:1;font-variant-numeric:tabular-nums}
+  .cd .lbl{color:#b9cbe8;font-size:13px;font-weight:700;margin-top:6px;direction:rtl}
+
+  footer{color:var(--muted);text-align:center;font-size:13px;margin-top:26px}
+
+  @media (max-width:720px){
+    .poses-layout{grid-template-columns:1fr}
+    .grid{grid-template-columns:repeat(auto-fill,minmax(104px,1fr))}
+    .clock{text-align:right}
+    .cd .box{min-width:70px;flex:1}
+    .cd .num{font-size:28px}
+  }
+  @media (prefers-reduced-motion:reduce){
+    *{transition:none!important;scroll-behavior:auto!important}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <div class="top">
+    <div>
+      <h1 class="greet" id="greet">أهلًا بيك 👋</h1>
+      <p class="date" id="dateLine"></p>
+    </div>
+    <div class="clock" aria-label="الساعة دلوقتي">
+      <span class="time" id="clockTime">--:--</span>
+      <span class="ampm" id="clockAmpm"></span>
+    </div>
+  </div>
+
+  <form class="search" id="searchForm">
+    <input id="searchInput" type="search" placeholder="ابحث في الأدوات… أو اكتب أي حاجة واضغط Enter للبحث في جوجل" autocomplete="off" aria-label="بحث">
+    <button type="submit">بحث</button>
+  </form>
+  <p class="hint"><span id="toolCount"></span> بطاقة لأدوات ومواقع، كل أداة مربوطة بلينكها الرسمي — الكتابة هنا بتفلترهم على طول، وEnter بيفتح بحث جوجل.</p>
+
+  <a class="agent-group" href="https://www.jetpost.com/notes/9ann157dsb/agents" target="_blank" rel="noopener" aria-label="جروب الوكلاء على Jetpost">
+    <span class="ag-icon" aria-hidden="true">✦</span>
+    <span class="ag-text">
+      <span class="ag-title">جروب الوكلاء</span>
+      <span class="ag-sub">كلّم وكلاءك كلهم في مكان واحد على Jetpost — Muse وChatGPT وGemini وGrok</span>
+    </span>
+    <span class="ag-arrow" aria-hidden="true">←</span>
+  </a>
+
+  <nav class="tabs" aria-label="أقسام الصفحة">
+    <button class="tab active" data-view="home">الرئيسية</button>
+    <button class="tab" data-view="fonts">تجربة الخطوط</button>
+    <button class="tab" data-view="poses">مجسمات 3D</button>
+  </nav>
+
+  <!-- ============ HOME ============ -->
+  <section class="view active" id="view-home">
+    <div id="cats"></div>
+
+    <div class="cat" id="favCat">
+      <div class="cat-head">
+        <h2>مواقعي المفضلة</h2>
+        <span class="count" id="favCount">0 موقع</span>
+      </div>
+      <form class="fav-form" id="favForm">
+        <input class="fav-name" id="favName" type="text" placeholder="اسم الموقع" autocomplete="off" aria-label="اسم الموقع">
+        <input class="fav-url" id="favUrl" type="text" inputmode="url" placeholder="example.com" autocomplete="off" aria-label="لينك الموقع">
+        <button type="submit">+ إضافة موقع</button>
+      </form>
+      <p class="fav-note">المواقع اللي تضيفها بتفضل في الصفحة دي لحد ما تقفلها.</p>
+      <div class="grid" id="favGrid"></div>
+      <p class="fav-empty" id="favEmpty">لسه مفيش مواقع مفضلة — ضيف أول موقع من فوق.</p>
+    </div>
+
+    <p class="empty" id="emptyMsg">مفيش أداة بالاسم ده… جرّب كلمة تانية أو اضغط Enter للبحث في جوجل.</p>
+  </section>
+
+  <!-- ============ FONTS ============ -->
+  <section class="view" id="view-fonts">
+    <div class="panel">
+      <h2>تجربة الخطوط</h2>
+      <p class="sub">اكتب أي نص وشوفه بيظهر إزاي في الخطوط العربية المختلفة قبل ما تستخدمه في تصميمك.</p>
+      <div class="controls">
+        <div class="field grow">
+          <label for="fontText">النص</label>
+          <input type="text" id="fontText" value="تصميم يليق باسمك 2026">
+        </div>
+        <div class="field">
+          <label for="fontSize">حجم الخط: <span id="fontSizeVal">40</span></label>
+          <input type="range" id="fontSize" min="18" max="84" value="40">
+        </div>
+        <div class="field">
+          <label for="fontColor">اللون</label>
+          <input type="color" id="fontColor" value="#eef2fb">
+        </div>
+        <button class="btn ghost" id="copyText" type="button">نسخ النص</button>
+      </div>
+      <div id="fontList"></div>
+    </div>
+  </section>
+
+  <!-- ============ POSES ============ -->
+  <section class="view" id="view-poses">
+    <div class="panel" style="margin-bottom:18px">
+      <h2>مجسمات 3D</h2>
+      <p class="sub">اختار وضعية من اللي على الشمال، شوفها كبيرة، ونزّلها SVG تستخدمها كمرجع في تصميمك.</p>
+      <div class="poses-layout">
+        <div class="stage">
+          <div id="stageSvg"></div>
+          <div class="pose-name" id="stageName"></div>
+          <div class="stage-actions">
+            <div class="field">
+              <label for="poseColor">لون المجسم</label>
+              <input type="color" id="poseColor" value="#f4f7ff">
+            </div>
+            <button class="btn" id="downloadPose" type="button">تنزيل SVG</button>
+          </div>
+        </div>
+        <div class="pose-grid" id="poseGrid"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ RAMADAN ============ -->
+  <section class="ramadan" aria-label="العد التنازلي لرمضان">
+    <h2><span class="moon">☾</span> العد التنازلي لرمضان 2027</h2>
+    <p>المتوقع فلكيًا: 8 فبراير 2027 — والبداية الفعلية بتتأكد برؤية الهلال.</p>
+    <div class="cd">
+      <div class="box"><div class="num" id="cdD">--</div><div class="lbl">يوم</div></div>
+      <div class="box"><div class="num" id="cdH">--</div><div class="lbl">ساعة</div></div>
+      <div class="box"><div class="num" id="cdM">--</div><div class="lbl">دقيقة</div></div>
+      <div class="box"><div class="num" id="cdS">--</div><div class="lbl">ثانية</div></div>
+    </div>
+  </section>
+
+  <footer>كل أدواتك ومواقعك في صفحة واحدة — بدل ما تدوّر عليها كل مرة.</footer>
+</div>
+
+<script>
+(function(){
+  "use strict";
+
+  /* ---------- data: أدوات البوست بفئاته ---------- */
+  // [الاسم, الدومين, اللينك, اللون, الأيقونة, كلمات للبحث]
+  var CATS = [
+    { title:"التواصل والأخبار والمواقع الأساسية", items:[
+      ["فيسبوك","facebook.com","https://www.facebook.com","#1877f2","f","فيس بوك سوشيال"],
+      ["يوتيوب","youtube.com","https://www.youtube.com","#ff0000","▶","فيديو youtube"],
+      ["إنستجرام","instagram.com","https://www.instagram.com","#d62976","◎","انستا انستجرام صور سوشيال"],
+      ["X","x.com","https://x.com","#111111","𝕏","تويتر twitter"],
+      ["لينكدإن","linkedin.com","https://www.linkedin.com","#0a66c2","in","شغل وظائف linkedin"],
+      ["واتساب ويب","web.whatsapp.com","https://web.whatsapp.com","#25d366","✆","واتس محادثة whatsapp"],
+      ["تيليجرام ويب","web.telegram.org","https://web.telegram.org","#229ed9","➤","تليجرام محادثة telegram"],
+      ["اليوم السابع","youm7.com","https://www.youm7.com","#c0392b","7","اخبار مصر youm7"],
+      ["يلا كورة","yallakora.com","https://www.yallakora.com","#e67e22","Y.","كورة رياضة مباريات"],
+      ["الجزيرة","aljazeera.net","https://www.aljazeera.net","#b8860b","ج","اخبار aljazeera"],
+      ["خرائط جوجل","maps.google.com","https://maps.google.com","#34a853","⌖","مابس موقع عنوان maps"],
+      ["ترجمة جوجل","translate.google.com","https://translate.google.com","#4285f4","文","ترجمة انجليزي translate"],
+      ["إذاعة القرآن الكريم","misrquran.gov.eg","https://misrquran.gov.eg","#0e7a4f","☾","قران راديو بث مباشر"],
+      ["Google","google.com","https://www.google.com","#4285f4","G","بحث جوجل"]
+    ]},
+    { title:"مواقع الصور والتصميم", items:[
+      ["Yandex Images","yandex.com/images","https://yandex.com/images","#fc3f1d","Y","صور بحث ياندكس yandex"],
+      ["Adobe Stock","stock.adobe.com","https://stock.adobe.com","#eb1000","St","صور ادوبي ستوك adobe"],
+      ["PNGtree","pngtree.com","https://pngtree.com","#21b573","Pn","png صور خلفيات pngtree"],
+      ["Behance","behance.net","https://www.behance.net","#1769ff","Bē","اعمال تصميم بيهانس"],
+      ["GraphicRiver","graphicriver.net","https://graphicriver.net","#82b541","GR","قوالب جرافيك graphicriver"],
+      ["DeviantArt","deviantart.com","https://www.deviantart.com","#05cc47","dA","فن رسم deviantart"],
+      ["Pinterest","pinterest.com","https://www.pinterest.com","#e60023","P","صور افكار بنترست"],
+      ["Brusheezy","brusheezy.com","https://www.brusheezy.com","#6c5ce7","B","فرش فوتوشوب brushes brusheazy"],
+      ["Shutterstock","shutterstock.com","https://www.shutterstock.com","#ee2e24","S","صور ستوك شاترستوك"],
+      ["Freepik","freepik.com","https://www.freepik.com","#1273eb","Fr","فيكتور صور قوالب فريبيك"],
+      ["Unsplash","unsplash.com","https://unsplash.com","#111111","U","صور مجانية unsplash"],
+      ["Pexels","pexels.com","https://www.pexels.com","#05a081","Px","صور فيديو مجانية pexels"],
+      ["Flaticon","flaticon.com","https://www.flaticon.com","#1abc9c","Fl","ايقونات icons flaticon"]
+    ]},
+    { title:"أدوات الذكاء الاصطناعي", items:[
+      ["ChatGPT","chatgpt.com","https://chatgpt.com","#10a37f","✦","شات جي بي تي ai ذكاء"],
+      ["Gemini","gemini.google.com","https://gemini.google.com","#4796e3","✧","جيميناي ai ذكاء"],
+      ["Claude","claude.ai","https://claude.ai","#d97757","C","كلود ai ذكاء"],
+      ["Grok","grok.com","https://grok.com","#222222","𝕏","جروك ai ذكاء"],
+      ["AI Studio","aistudio.google.com","https://aistudio.google.com","#8b5cf6","AI","جوجل ai studio ذكاء"],
+      ["Flow","flow.google.com","https://flow.google.com","#7c3aed","Fl","فيديو فيو veo flow ذكاء"],
+      ["Magnific","magnific.com","https://www.magnific.com","#111827","M","تكبير صور upscaler magnific ذكاء"],
+      ["Perplexity","perplexity.ai","https://www.perplexity.ai","#20808d","P","بحث ai perplexity ذكاء"],
+      ["Instinct","instinct.com","https://instinct.com","#111111","I","انستينكت instinct مساعد شخصي وكيل ai ذكاء"]
+    ]},
+    { title:"أقسام التصميم وأدوات الشغل", items:[
+      ["تجربة الخطوط","هنا في الصفحة","#fonts","#3b82f6","Aa","خطوط فونت تجربة"],
+      ["مجسمات 3D","هنا في الصفحة","#poses","#22c55e","3D","وضعيات مجسم poses"],
+      ["إنشاء QR","qr-code-generator.com","https://www.qr-code-generator.com","#111111","▦","كيو ار باركود qr"],
+      ["الألوان Coolors","coolors.co","https://coolors.co","#ff6b6b","◐","الوان باليتة coolors"],
+      ["Google Fonts","fonts.google.com","https://fonts.google.com","#4285f4","Gf","خطوط جوجل فونت"],
+      ["DaFont","dafont.com","https://www.dafont.com","#34495e","Df","خطوط تحميل dafont"],
+      ["إزالة الخلفية","remove.bg","https://www.remove.bg","#7d5ba6","✂","خلفية صورة قص remove"],
+      ["ضغط الصور TinyPNG","tinypng.com","https://tinypng.com","#2ecc71","Tn","ضغط حجم صورة tinypng"],
+      ["Canva","canva.com","https://www.canva.com","#00c4cc","C","تصميم كانفا canva"],
+      ["Figma","figma.com","https://www.figma.com","#1e1e1e","F","فيجما واجهات figma"],
+      ["برومبتات Lexica","lexica.art","https://lexica.art","#e67e22","Lx","برومبت prompt صور lexica"],
+      ["iLovePDF","ilovepdf.com","https://www.ilovepdf.com","#e74c3c","Pdf","بي دي اف تحويل pdf"]
+    ]},
+    { title:"كورسات", items:[
+      ["إدراك","edraak.org","https://www.edraak.org","#00a99d","إ","كورسات عربي مجاني edraak"],
+      ["رواق","rwaq.org","https://www.rwaq.org","#f39c12","ر","كورسات عربي rwaq"],
+      ["مهارة","maharah.net","https://www.maharah.net","#8e44ad","م","كورسات مهارات maharah"],
+      ["Coursera","coursera.org","https://www.coursera.org","#0056d2","Co","كورسات شهادات كورسيرا"],
+      ["Udemy","udemy.com","https://www.udemy.com","#a435f0","U","كورسات يوديمي udemy"],
+      ["edX","edx.org","https://www.edx.org","#02262b","edX","كورسات جامعات edx"],
+      ["Khan Academy","khanacademy.org","https://www.khanacademy.org","#14bf96","KA","تعليم رياضيات خان اكاديمي"]
+    ]},
+    { title:"الرياضة وكورة", items:[
+      ["يلا كورة","yallakora.com","https://www.yallakora.com","#e67e22","Y.","كورة مباريات نتائج"],
+      ["FilGoal","filgoal.com","https://www.filgoal.com","#d32f2f","FG","كورة في الجول اخبار filgoal"],
+      ["كورة","kooora.com","https://www.kooora.com","#16a085","ك","كورة نتائج kooora"],
+      ["beIN Sports","beinsports.com","https://www.beinsports.com","#5c2d91","be","بين سبورت مباريات bein"],
+      ["Sofascore","sofascore.com","https://www.sofascore.com","#374df5","Ss","نتائج مباشر احصائيات sofascore"],
+      ["FIFA","fifa.com","https://www.fifa.com","#326295","FIFA","فيفا كاس العالم fifa"]
+    ]},
+    { title:"الأخبار والمواقع", items:[
+      ["اليوم السابع","youm7.com","https://www.youm7.com","#c0392b","7","اخبار مصر"],
+      ["الجزيرة","aljazeera.net","https://www.aljazeera.net","#b8860b","ج","اخبار"],
+      ["العربية","alarabiya.net","https://www.alarabiya.net","#c8102e","ع","اخبار العربية"],
+      ["سكاي نيوز عربية","skynewsarabia.com","https://www.skynewsarabia.com","#e31837","Sky","اخبار سكاي نيوز"],
+      ["مصراوي","masrawy.com","https://www.masrawy.com","#f39c12","م","اخبار مصراوي"],
+      ["BBC عربي","bbc.com/arabic","https://www.bbc.com/arabic","#b80000","BBC","اخبار بي بي سي"],
+      ["القاهرة 24","cairo24.com","https://www.cairo24.com","#d35400","24","اخبار القاهرة"]
+    ]},
+    { title:"الترجمة", items:[
+      ["ترجمة جوجل","translate.google.com","https://translate.google.com","#4285f4","文","ترجمة انجليزي"],
+      ["DeepL","deepl.com","https://www.deepl.com/translator","#0f2b46","DL","ترجمة ديب deepl"],
+      ["مترجم Bing","bing.com/translator","https://www.bing.com/translator","#00809d","B","ترجمة مايكروسوفت bing"],
+      ["Reverso","reverso.net","https://www.reverso.net","#e67e22","R","ترجمة سياق reverso"],
+      ["معجم المعاني","almaany.com","https://www.almaany.com","#16a085","مع","معاني قاموس ترجمة"],
+      ["Yandex Translate","translate.yandex.com","https://translate.yandex.com","#fc3f1d","Y","ترجمة ياندكس yandex"]
+    ]}
+  ];
+
+  var catsEl = document.getElementById("cats");
+  var totalTools = 0;
+  function makeTile(it, catTitle){
+    var a = document.createElement("a");
+    a.className = "tile";
+    if (it[2].charAt(0) === "#") {
+      a.href = it[2];
+      a.dataset.view = it[2].slice(1);
+    } else {
+      a.href = it[2]; a.target = "_blank"; a.rel = "noopener";
+    }
+    a.dataset.search = (it[0] + " " + it[1] + " " + (it[5] || "") + " " + (catTitle || "")).toLowerCase();
+    var icon = document.createElement("span");
+    icon.className = "icon"; icon.style.background = it[3]; icon.textContent = it[4];
+    if (it[4].length > 3) icon.style.fontSize = "14px";
+    else if (it[4].length > 2) icon.style.fontSize = "17px";
+    var name = document.createElement("span");
+    name.className = "name"; name.textContent = it[0];
+    var dom = document.createElement("span");
+    dom.className = "domain"; dom.textContent = it[1];
+    a.appendChild(icon); a.appendChild(name); a.appendChild(dom);
+    return a;
+  }
+  CATS.forEach(function(cat){
+    totalTools += cat.items.length;
+    var sec = document.createElement("div");
+    sec.className = "cat";
+    var head = document.createElement("div");
+    head.className = "cat-head";
+    head.innerHTML = "<h2></h2><span class='count'></span>";
+    head.querySelector("h2").textContent = cat.title;
+    head.querySelector(".count").textContent = cat.items.length + " أداة";
+    sec.appendChild(head);
+    var grid = document.createElement("div");
+    grid.className = "grid";
+    cat.items.forEach(function(it){ grid.appendChild(makeTile(it, cat.title)); });
+    sec.appendChild(grid);
+    catsEl.appendChild(sec);
+  });
+  document.getElementById("toolCount").textContent = totalTools;
+
+  /* ---------- search / filter ---------- */
+  var input = document.getElementById("searchInput");
+  var emptyMsg = document.getElementById("emptyMsg");
+  function filter(){
+    var q = input.value.trim().toLowerCase();
+    var anyVisible = false;
+    document.querySelectorAll("#view-home .cat").forEach(function(sec){
+      var visible = 0;
+      sec.querySelectorAll(".tile").forEach(function(t){
+        var show = !q || (t.dataset.search || "").indexOf(q) !== -1;
+        t.style.display = show ? "" : "none";
+        if (show) visible++;
+      });
+      var isFav = sec.id === "favCat";
+      sec.style.display = (visible || (isFav && !q)) ? "" : "none";
+      if (visible) anyVisible = true;
+    });
+    emptyMsg.style.display = anyVisible ? "none" : "block";
+  }
+  input.addEventListener("input", function(){
+    if (input.value.trim()) switchView("home");
+    filter();
+  });
+  document.getElementById("searchForm").addEventListener("submit", function(e){
+    e.preventDefault();
+    var q = input.value.trim();
+    if (q) window.open("https://www.google.com/search?q=" + encodeURIComponent(q), "_blank", "noopener");
+  });
+
+  /* ---------- tabs ---------- */
+  var tabs = document.querySelectorAll(".tab");
+  function switchView(view){
+    tabs.forEach(function(t){ t.classList.toggle("active", t.dataset.view === view); });
+    document.querySelectorAll(".view").forEach(function(v){ v.classList.remove("active"); });
+    document.getElementById("view-" + view).classList.add("active");
+  }
+  tabs.forEach(function(tab){
+    tab.addEventListener("click", function(){ switchView(tab.dataset.view); });
+  });
+  document.querySelectorAll(".tile[data-view]").forEach(function(tile){
+    tile.addEventListener("click", function(e){
+      e.preventDefault();
+      switchView(tile.dataset.view);
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    });
+  });
+
+  /* ---------- مواقعي المفضلة: إضافة موقع ---------- */
+  var favGrid = document.getElementById("favGrid");
+  var favEmpty = document.getElementById("favEmpty");
+  var favCount = document.getElementById("favCount");
+  var favColors = ["#3b82f6","#22c55e","#e8b64c","#d62976","#8b5cf6","#0ea5e9","#e74c3c"];
+  var favAdded = 0;
+  function refreshFav(){
+    var n = favGrid.querySelectorAll(".tile").length;
+    favCount.textContent = n + " موقع";
+    favEmpty.style.display = n ? "none" : "";
+  }
+  document.getElementById("favForm").addEventListener("submit", function(e){
+    e.preventDefault();
+    var nameInput = document.getElementById("favName");
+    var urlInput = document.getElementById("favUrl");
+    var raw = urlInput.value.trim();
+    if (!raw) { urlInput.focus(); return; }
+    var url = /^https?:\/\//i.test(raw) ? raw : "https://" + raw;
+    var host = raw.replace(/^https?:\/\//i, "").split("/")[0];
+    if (host.indexOf(".") === -1) { urlInput.focus(); return; }
+    var name = nameInput.value.trim() || host;
+    var wrap = document.createElement("div");
+    wrap.className = "tile fav-tile";
+    wrap.dataset.search = (name + " " + host + " مواقعي المفضلة").toLowerCase();
+    var link = makeTile([name, host, url, favColors[favAdded % favColors.length], name.charAt(0).toUpperCase()], "مواقعي المفضلة");
+    link.className = "fav-link";
+    var remove = document.createElement("button");
+    remove.type = "button";
+    remove.className = "fav-remove";
+    remove.textContent = "×";
+    remove.setAttribute("aria-label", "حذف " + name);
+    remove.addEventListener("click", function(){ wrap.remove(); refreshFav(); filter(); });
+    wrap.appendChild(link);
+    wrap.appendChild(remove);
+    favGrid.appendChild(wrap);
+    favAdded++;
+    nameInput.value = ""; urlInput.value = "";
+    refreshFav(); filter();
+    nameInput.focus();
+  });
+  refreshFav();
+
+  /* ---------- clock + greeting ---------- */
+  var greetEl = document.getElementById("greet");
+  var dateEl = document.getElementById("dateLine");
+  var timeEl = document.getElementById("clockTime");
+  var ampmEl = document.getElementById("clockAmpm");
+  function tickClock(){
+    var now = new Date();
+    var h = now.getHours();
+    greetEl.innerHTML = (h < 12 ? "صباح الخير" : "مساء الخير") + " <span>يا محمد</span> 👋";
+    dateEl.textContent = now.toLocaleDateString("ar-EG", { weekday:"long", day:"numeric", month:"long", year:"numeric" });
+    var h12 = h % 12; if (h12 === 0) h12 = 12;
+    var m = String(now.getMinutes()).padStart(2, "0");
+    var s = String(now.getSeconds()).padStart(2, "0");
+    timeEl.textContent = h12 + ":" + m + ":" + s;
+    ampmEl.textContent = h < 12 ? "AM" : "PM";
+  }
+  tickClock(); setInterval(tickClock, 1000);
+
+  /* ---------- ramadan countdown ---------- */
+  var target = new Date("2027-02-08T00:00:00");
+  function tickCd(){
+    var diff = target - new Date();
+    if (diff < 0) diff = 0;
+    var d = Math.floor(diff / 86400000);
+    var h = Math.floor(diff % 86400000 / 3600000);
+    var m = Math.floor(diff % 3600000 / 60000);
+    var s = Math.floor(diff % 60000 / 1000);
+    document.getElementById("cdD").textContent = d;
+    document.getElementById("cdH").textContent = String(h).padStart(2, "0");
+    document.getElementById("cdM").textContent = String(m).padStart(2, "0");
+    document.getElementById("cdS").textContent = String(s).padStart(2, "0");
+  }
+  tickCd(); setInterval(tickCd, 1000);
+
+  /* ---------- font tester ---------- */
+  var FONTS = [
+    ["Cairo", "'Cairo', sans-serif"],
+    ["IBM Plex Sans Arabic", "'IBM Plex Sans Arabic', sans-serif"],
+    ["Aref Ruqaa", "'Aref Ruqaa', serif"],
+    ["Amiri", "'Amiri', serif"],
+    ["Tajawal", "'Tajawal', sans-serif"],
+    ["Almarai", "'Almarai', sans-serif"],
+    ["Tahoma", "Tahoma, sans-serif"]
+  ];
+  var fontList = document.getElementById("fontList");
+  var samples = [];
+  FONTS.forEach(function(f){
+    var row = document.createElement("div");
+    row.className = "font-row";
+    var meta = document.createElement("div");
+    meta.className = "font-meta";
+    var n1 = document.createElement("span"); n1.textContent = f[0];
+    var n2 = document.createElement("span"); n2.textContent = "خط عربي";
+    meta.appendChild(n1); meta.appendChild(n2);
+    var sample = document.createElement("div");
+    sample.className = "font-sample";
+    sample.style.fontFamily = f[1];
+    row.appendChild(meta); row.appendChild(sample);
+    fontList.appendChild(row);
+    samples.push(sample);
+  });
+  var fontText = document.getElementById("fontText");
+  var fontSize = document.getElementById("fontSize");
+  var fontColor = document.getElementById("fontColor");
+  function renderFonts(){
+    var txt = fontText.value.trim() || "تصميم يليق باسمك 2026";
+    document.getElementById("fontSizeVal").textContent = fontSize.value;
+    samples.forEach(function(s){
+      s.textContent = txt;
+      s.style.fontSize = fontSize.value + "px";
+      s.style.color = fontColor.value;
+    });
+  }
+  [fontText, fontSize, fontColor].forEach(function(el){
+    el.addEventListener("input", renderFonts);
+  });
+  renderFonts();
+  document.getElementById("copyText").addEventListener("click", function(){
+    var btn = this;
+    var txt = fontText.value;
+    function done(){ btn.textContent = "اتنسخ ✓"; setTimeout(function(){ btn.textContent = "نسخ النص"; }, 1600); }
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(txt).then(done, done);
+    } else {
+      fontText.select();
+      try { document.execCommand("copy"); } catch(e){}
+      done();
+    }
+  });
+
+  /* ---------- 3d poses ---------- */
+  // joints: head[x,y,r] neck hip elbowL handL elbowR handR kneeL footL kneeR footR  (viewBox 0 0 100 100)
+  var POSES = [
+    { name:"وقوف", j:{head:[50,15,7],neck:[50,24],hip:[50,52],el:[39,38],hl:[35,52],er:[61,38],hr:[65,52],kl:[44,72],fl:[42,92],kr:[56,72],fr:[58,92]} },
+    { name:"رفع اليدين", j:{head:[50,17,7],neck:[50,26],hip:[50,54],el:[35,22],hl:[28,8],er:[65,22],hr:[72,8],kl:[44,74],fl:[42,93],kr:[56,74],fr:[58,93]} },
+    { name:"جري", j:{head:[60,15,7],neck:[55,24],hip:[45,50],el:[66,36],hl:[58,46],er:[42,38],hr:[52,30],kl:[60,64],fl:[74,74],kr:[34,66],fr:[22,84]} },
+    { name:"قفز", j:{head:[50,14,7],neck:[50,23],hip:[50,48],el:[34,16],hl:[24,6],er:[66,16],hr:[76,6],kl:[36,62],fl:[28,78],kr:[64,62],fr:[74,76]} },
+    { name:"جلوس", j:{head:[46,14,7],neck:[46,23],hip:[46,50],el:[36,38],hl:[40,52],er:[58,36],hr:[66,48],kl:[66,52],fl:[66,78],kr:[58,56],fr:[56,80]} },
+    { name:"باليه", j:{head:[46,13,7],neck:[46,22],hip:[46,50],el:[34,12],hl:[42,4],er:[60,14],hr:[70,6],kl:[45,71],fl:[44,93],kr:[66,58],fr:[86,66]} }
+  ];
+  function poseSvg(pose, color){
+    var j = pose.j;
+    function line(a, b, w){
+      return '<line x1="'+a[0]+'" y1="'+a[1]+'" x2="'+b[0]+'" y2="'+b[1]+'" stroke="'+color+'" stroke-width="'+w+'" stroke-linecap="round"/>';
+    }
+    return '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" role="img" aria-label="مجسم وضعية '+pose.name+'">'
+      + line(j.neck, j.hip, 9)
+      + line(j.neck, j.el, 6.5) + line(j.el, j.hl, 5.5)
+      + line(j.neck, j.er, 6.5) + line(j.er, j.hr, 5.5)
+      + line(j.hip, j.kl, 7.5) + line(j.kl, j.fl, 6)
+      + line(j.hip, j.kr, 7.5) + line(j.kr, j.fr, 6)
+      + '<circle cx="'+j.head[0]+'" cy="'+j.head[1]+'" r="'+j.head[2]+'" fill="'+color+'"/>'
+      + '</svg>';
+  }
+  var poseGrid = document.getElementById("poseGrid");
+  var stageSvg = document.getElementById("stageSvg");
+  var stageName = document.getElementById("stageName");
+  var poseColor = document.getElementById("poseColor");
+  var currentPose = POSES[1]; // رفع اليدين — زي صورة البوست
+  var cards = [];
+  function renderStage(){
+    stageSvg.innerHTML = poseSvg(currentPose, poseColor.value);
+    stageName.textContent = "وضعية: " + currentPose.name;
+    cards.forEach(function(c, i){
+      c.classList.toggle("active", POSES[i] === currentPose);
+      c.querySelector(".thumb").innerHTML = poseSvg(POSES[i], poseColor.value);
+    });
+  }
+  POSES.forEach(function(pose){
+    var card = document.createElement("button");
+    card.type = "button";
+    card.className = "pose-card";
+    card.innerHTML = '<span class="thumb"></span><span class="pn"></span>';
+    card.querySelector(".pn").textContent = pose.name;
+    card.addEventListener("click", function(){ currentPose = pose; renderStage(); });
+    poseGrid.appendChild(card);
+    cards.push(card);
+  });
+  poseColor.addEventListener("input", renderStage);
+  renderStage();
+  document.getElementById("downloadPose").addEventListener("click", function(){
+    var svg = poseSvg(currentPose, poseColor.value);
+    var blob = new Blob([svg], { type:"image/svg+xml" });
+    var url = URL.createObjectURL(blob);
+    var a = document.createElement("a");
+    a.href = url;
+    a.download = "pose-" + currentPose.name + ".svg";
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+    setTimeout(function(){ URL.revokeObjectURL(url); }, 2000);
+  });
+})();
+</script>
+</body>
+</html>
