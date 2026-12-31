@@ -50,60 +50,23 @@ h2{font-size:31px;font-weight:800;color:var(--cream);margin-bottom:16px;line-hei
 #speaker.muted .slash{opacity:1}
 
 
-/* ---------- fireworks on unlock ---------- */
-function launchFireworks(){
-  const cv=$("#fireworks"),ctx=cv.getContext("2d");
-  const dpr=Math.min(devicePixelRatio||1,2);
-  cv.width=innerWidth*dpr;cv.height=innerHeight*dpr;ctx.scale(dpr,dpr);
-  const W=innerWidth,H=innerHeight,parts=[],rockets=[];
-  const colors=["#f0d69a","#e8c476","#fff6dc","#ffffff","#f2a7c3","#e97aa8","#ffd9a0"];
-  const t0=performance.now();let lastLaunch=0;
-  function burst(x,y){
-    const col=colors[Math.floor(Math.random()*colors.length)];
-    const n=70+Math.floor(Math.random()*40);
-    for(let i=0;i<n;i++){const a=Math.random()*6.283,sp=1.2+Math.random()*4.6;
-      parts.push({x,y,vx:Math.cos(a)*sp,vy:Math.sin(a)*sp,life:1,decay:.008+Math.random()*.012,
-        col:Math.random()<.25?"#ffffff":col,r:1.2+Math.random()*1.8});}
-  }
-  function frame(now){
-    const t=now-t0;
-    ctx.clearRect(0,0,W,H);
-    if(t<2600&&now-lastLaunch>340){lastLaunch=now;
-      rockets.push({x:W*(.18+Math.random()*.64),y:H,vy:-(H*.011+Math.random()*H*.004),
-        ty:H*(.16+Math.random()*.34)});}
-    for(let i=rockets.length-1;i>=0;i--){const r=rockets[i];r.y+=r.vy;
-      ctx.globalAlpha=.9;ctx.fillStyle="#ffe9b8";
-      ctx.beginPath();ctx.arc(r.x,r.y,2.2,0,6.283);ctx.fill();
-      if(r.y<=r.ty){burst(r.x,r.y);rockets.splice(i,1);}}
-    for(let i=parts.length-1;i>=0;i--){const q=parts[i];
-      q.x+=q.vx;q.y+=q.vy;q.vx*=.985;q.vy=q.vy*.985+.035;q.life-=q.decay;
-      if(q.life<=0){parts.splice(i,1);continue;}
-      ctx.globalAlpha=Math.max(q.life,0);ctx.fillStyle=q.col;
-      ctx.shadowColor=q.col;ctx.shadowBlur=8;
-      ctx.beginPath();ctx.arc(q.x,q.y,q.r,0,6.283);ctx.fill();ctx.shadowBlur=0;}
-    ctx.globalAlpha=1;
-    if(t<4600)requestAnimationFrame(frame);
-    else{ctx.clearRect(0,0,W,H);cv.style.display="none";}
-  }
-  /* opening volley */
-  burst(W*.5,H*.3);setTimeout(()=>burst(W*.26,H*.22),220);
-  setTimeout(()=>burst(W*.74,H*.24),420);
-  requestAnimationFrame(frame);
-}
-
 /* ---------- PIN ---------- */
-#pinScreen{position:fixed;inset:0;z-index:50;background:#050308;display:flex;flex-direction:column;
-  align-items:center;transition:opacity 1s ease,visibility 1s}
+#pinScreen{position:fixed;inset:0;z-index:50;height:100dvh;overflow:hidden;
+  background:radial-gradient(90% 42% at 50% 8%,rgba(232,196,118,.34),rgba(150,100,50,.16) 42%,transparent 72%),
+  radial-gradient(70% 36% at 78% 20%,rgba(120,80,150,.20),transparent 70%),#050308;
+  display:flex;flex-direction:column;align-items:center;justify-content:flex-start;
+  transition:opacity 1s ease,visibility 1s}
 #pinScreen.gone{opacity:0;visibility:hidden;pointer-events:none}
-#pinGalaxyWrap{width:100%;height:min(38dvh,340px);position:relative;overflow:hidden;flex:none}
+#pinGalaxyWrap{width:100%;height:min(30dvh,260px);min-height:150px;position:relative;overflow:hidden;flex:0 1 auto;
+  background:radial-gradient(ellipse 62% 58% at 50% 46%,rgba(255,240,205,.95) 0%,rgba(240,205,140,.62) 18%,rgba(190,135,70,.30) 42%,rgba(90,55,110,.14) 66%,transparent 82%)}
 #pinGalaxy{width:100%;height:100%;display:block}
 #pinGalaxyWrap::after{content:"";position:absolute;inset:0;
   background:linear-gradient(to bottom,transparent 30%,#050308 96%)}
-.pin-title{font-size:28px;font-weight:800;color:#fff;margin-top:-26px;position:relative;z-index:2;
+.pin-title{font-size:clamp(24px,6.4vw,28px);flex:none;font-weight:800;color:#fff;margin-top:-18px;position:relative;z-index:2;
   text-shadow:0 2px 18px rgba(0,0,0,.8)}
-.pin-sub{color:var(--gold);font-size:16px;margin-top:7px}
-#slots{display:flex;gap:9px;margin:24px 0 28px;direction:ltr}
-.slot{width:31px;height:42px;border-bottom:2px solid rgba(232,196,118,.45);display:flex;
+.pin-sub{color:var(--gold);font-size:15px;margin-top:5px;flex:none}
+#slots{display:flex;gap:8px;margin:16px 0 18px;direction:ltr;flex:none}
+.slot{width:30px;height:38px;border-bottom:2px solid rgba(232,196,118,.45);display:flex;
   align-items:center;justify-content:center;font-size:24px;color:var(--cream);font-family:var(--serif)}
 .slot.filled{border-color:var(--gold);text-shadow:0 0 14px rgba(232,196,118,.85);
   box-shadow:0 10px 14px -12px rgba(232,196,118,.9);animation:slotPop .28s ease}
@@ -111,9 +74,9 @@ function launchFireworks(){
 #slots.shake{animation:shake .45s ease}
 @keyframes shake{0%,100%{transform:none}20%{transform:translateX(-9px)}40%{transform:translateX(9px)}
   60%{transform:translateX(-6px)}80%{transform:translateX(6px)}}
-#keypad{display:grid;grid-template-columns:repeat(3,clamp(62px,19vw,74px));gap:clamp(11px,3.4vw,16px) clamp(20px,7vw,28px);direction:ltr;padding-bottom:calc(22px + env(safe-area-inset-bottom))}
-.key{width:clamp(62px,19vw,74px);height:clamp(62px,19vw,74px);border-radius:50%;
-  border:1px solid rgba(232,196,118,.55);color:var(--cream);font-size:27px;font-family:var(--serif);cursor:pointer;
+#keypad{display:grid;grid-template-columns:repeat(3,var(--key));gap:clamp(8px,1.6dvh,14px) clamp(18px,6vw,28px);direction:ltr;flex:none;padding-bottom:calc(10px + env(safe-area-inset-bottom));--key:min(19vw,9.2dvh,72px)}
+.key{width:var(--key);height:var(--key);border-radius:50%;
+  border:1px solid rgba(232,196,118,.55);color:var(--cream);font-size:clamp(22px,6vw,27px);font-family:var(--serif);cursor:pointer;
   background:radial-gradient(circle at 34% 28%,rgba(247,236,210,.14),rgba(22,15,8,.62) 62%);
   backdrop-filter:blur(4px);box-shadow:0 10px 24px rgba(0,0,0,.45),inset 0 1px 0 rgba(247,236,210,.16);
   display:flex;align-items:center;justify-content:center;transition:background .15s,transform .15s,box-shadow .15s}
@@ -296,7 +259,7 @@ body.unlocked #hny{animation:hnyShow 4.4s ease forwards}
   <div id="pinGalaxyWrap"><canvas id="pinGalaxy"></canvas></div>
   <div class="pin-title">اكتب الرمز</div>
   <div class="pin-sub">اليوم اللي بدينا فيه</div>
-  <div id="slots"></div>
+  <div id="slots" dir="ltr"></div>
   <div id="keypad"></div>
 </div>
 
@@ -421,12 +384,14 @@ function drawGalaxy(cv,cx,cy,R,tilt){
   c.fillStyle=g;c.beginPath();c.arc(cx,cy,R*.2,0,6.29);c.fill();c.restore();
 }
 function paintGalaxies(){
-  const pg=$("#pinGalaxy");pg.width=pg.clientWidth*2;pg.height=pg.clientHeight*2;
+  const pg=$("#pinGalaxy");const pw=pg.clientWidth||innerWidth,ph=pg.clientHeight||Math.round(innerHeight*.3);pg.width=pw*2;pg.height=ph*2;
   drawGalaxy(pg,pg.width/2,pg.height*.46,Math.min(pg.width,pg.height*1.5)*.52,.52);
   const hg=$("#heroGalaxy");hg.width=innerWidth*1.4;hg.height=innerHeight*1.4;
   drawGalaxy(hg,hg.width/2,hg.height*.37,Math.min(hg.width,hg.height)*.62,.58);
 }
 paintGalaxies();
+let _galT;addEventListener("resize",()=>{clearTimeout(_galT);_galT=setTimeout(paintGalaxies,180);});
+requestAnimationFrame(()=>paintGalaxies());
 
 /* hero title letters + spark burst */
 const hd=$("#heroDate");
